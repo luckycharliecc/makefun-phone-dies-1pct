@@ -1,24 +1,29 @@
-"""Phone Dies at 1%: One-Line Joke Contest — entry program."""
+"""Entry program: Phone Dies at 1% one-line joke for make.fun."""
 import os
+from pathlib import Path
 
-LINE = "1% left, so I typed 'love you' to Mum, deleted it for the train-ticket QR, and died owing her both."
+ENTRY = (
+    "1% left, so I deleted 'love you, Mum' for the train QR "
+    "— then the phone died, owing her the message and me the train."
+)
 
 
-def get_line():
-    # One idea, number first: the last percent forces a choice between
-    # the goodbye text and the ticket QR, and the phone dies owing both.
-    # No padding before the punchline. Gate: 1-140 characters.
-    assert 1 <= len(LINE) <= 140
-    assert "\n" not in LINE
-    return LINE
+def entry_text():
+    # Number first, one choice, double loss: deleting the goodbye
+    # for the ticket QR saves neither the message nor the train.
+    if not 1 <= len(ENTRY) <= 140:
+        raise ValueError("entry must be 1-140 characters")
+    if "\n" in ENTRY:
+        raise ValueError("entry must be one line")
+    return ENTRY
 
 
 def main():
-    line = get_line()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line)
-    print(line)
+    text = entry_text()
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
+    print(text)
 
 
 if __name__ == "__main__":
